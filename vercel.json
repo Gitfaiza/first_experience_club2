@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/.netlify/functions/register",
+      "destination": "/api/register"
+    }
+  ]
+}
