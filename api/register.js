@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     // Adapte la plage et les colonnes selon ton ancien netlify/functions/register.js
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: 'sheet 1!A:D',
+      range: 'sheet!A:D',
       valueInputOption: 'USER_ENTERED',
       requestBody: {
         values: [[
