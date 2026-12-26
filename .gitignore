@@ -1,0 +1,6 @@
+node_modules/ 
+.netlify/ 
+.env 
+*.json 
+!package.json 
+!package-lock.json

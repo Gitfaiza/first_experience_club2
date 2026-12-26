@@ -1,0 +1,24 @@
+[build]
+publish = "."
+functions = "netlify/functions"
+
+[[redirects]]
+from = "/api/submit"
+to = "/.netlify/functions/register"
+status = 200
+
+
+# Redirects pour React SPA (évite les 404 sur refresh)
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+# Headers de sécurité pour TOUTES les pages
+[[headers]]
+for = "/*"
+[headers.values]
+X-XSS-Protection = "1; mode=block"
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
