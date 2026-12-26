@@ -6,8 +6,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body =
-      typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
 
     const auth = new google.auth.GoogleAuth({
       credentials: {
@@ -20,17 +19,32 @@ export default async function handler(req, res) {
     const sheets = google.sheets({ version: 'v4', auth });
     const spreadsheetId = process.env.GOOGLE_SHEET_ID;
 
-    // Adapte la plage et les colonnes selon ton ancien netlify/functions/register.js
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: 'sheet!A:D',
+      range: 'sheet!A:T',
       valueInputOption: 'USER_ENTERED',
       requestBody: {
         values: [[
           new Date().toISOString(),
-          body.name || body.nom || '',
-          body.email || '',
-          body.phone || body.telephone || '',
+          body.name || body.nom || body.fullName || '',
+          body.email || body.mail || '',
+          body.phone || body.telephone || body.tel || '',
+          body.whatsapp || '',
+          body.linkedin || '',
+          body.wilaya || '',
+          body.genre || body.gender || '',
+          body.dateNaissance || body.birthDate || '',
+          body.interet || body.interest || '',
+          body.niveauEtudes || body.education || '',
+          body.specialisation || body.major || '',
+          body.experience || '',
+          body.objectif || body.goal || '',
+          body.defis || body.challenges || '',
+          body.source || body.referral || '',
+          body.horaire || body.preferredTime || '',
+          Array.isArray(body.jours) ? body.jours.join(', ') : (body.jours || ''),
+          body.notes || body.note || '',
+          Array.isArray(body.selections) ? body.selections.join(', ') : (body.selections || ''),
         ]],
       },
     });
